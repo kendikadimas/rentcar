@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #E11D48;
+  --color-brand-black: #0A0A0A;
+  --color-brand-white: #FFFFFF;
+  --color-brand-gray: #1A1A1A;
+  --color-brand-border: #2A2A2A;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", sans-serif;
+
+  --radius-brand: 4px; /* Sharper */
+}
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+
+  :root {
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+    font-size: 16px; /* Increased from 14px to match user preference (~zoom 110%) */
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Utils */
+.container-px {
+  @apply max-w-7xl mx-auto px-6 sm:px-8;
+}
+
+.btn-primary {
+  @apply bg-brand-red text-white py-3 px-8 text-xs font-black tracking-widest hover:bg-white hover:text-brand-black transition-all duration-300 active:scale-95 uppercase;
+}
+
+.btn-outline {
+  @apply border border-white/10 text-white py-3 px-8 text-xs font-bold tracking-widest hover:border-brand-red hover:text-brand-red transition-all duration-300 uppercase;
+}
+
+::selection {
+  background-color: #E11D48;
+  color: white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E11D48;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #be123c;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
